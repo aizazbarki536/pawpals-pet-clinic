@@ -11,3 +11,9 @@ select pet_name, count (1) as cnt from pawpals group by pet_name having count (1
 | pet _ name | cnt |
 | --- | --- |
 | (0 rows) |
+## cleaning
+|check | result | 
+|---|---|
+|total rows|100|
+|duplicate|0|
+|nulls|0|
