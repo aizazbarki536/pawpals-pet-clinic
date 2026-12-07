@@ -6,7 +6,7 @@ select count (*) as total_rows from pawpals;
 |---|
 |100|
 ### how many duplicate rows are there
-select pet_name, count (_) as cnt from pawpals group by pet_name having count (_) > 1;
+select pet_name, count (1) as cnt from pawpals group by pet_name having count (1) > 1;
 --Result:
 | pet _ name | cnt |
 | --- | --- |
