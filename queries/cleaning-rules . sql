@@ -1,0 +1,8 @@
+--cleaning rule 1 : total rows
+select count(*) as total_rows from pawpals;
+
+-- cleaning rule 2: duplicates
+select pet_name, count() as nct from pawpals group by pet_name having count()>1;
+
+--cleaning rule 3 : nulls
+select count(*) as null_rows from pawpals where pet_name is null or owner_name is null or species is null;
