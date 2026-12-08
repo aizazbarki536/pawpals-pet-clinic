@@ -1,15 +1,20 @@
 # Pawpals Data Cleaning Results
-Query: select count(*) as total _rows from pawpals;
-Total Rows = 100
 
-## 1. Duplicate Cleaning
-before cleaning : 0
-after cleaning : 0
-Query : select pet _ name, count(*) as  cnt from pawpals group by pet_name having count(*)>1
+## Cleaning Rules
+Rules are saved in queries/cleaning-rules.sql
 
-## 2. nulls cleaning
-before cleaning:0
-after cleaning :0
-Query: select count(*) as null_rows from pawpals where pet_name is null or owner_name is null or species is null;
+|step | rules |query |
+|--- |--- |--- |
+|1| check total rows| select count(*) as total_rows from pawpals; |
+|2| Find duplicates | select pet_name, count() as cnt from pawpals group by pet_name having count ()>1;
+|3| Find nulls | select count(*)as null_rows from pawpals where pet_name is null or owner_name is null or species is null;|
 
-result: data clean
+## cleaned output
+
+|check | query | result|
+|---|---|---|
+| total rows |select count(*) as total_rows from pawpals;|100|
+| duplicate pet_name | select pet_name, count() as cnt from pawpals group by pet_name having count()>1;|0rows |
+|null rows| select count(*) as null_rows from pawpals where pet_name is null or owner_name is null or species is null; |0 rows|
+
+result: data is clean. no duplicate, no nulls.
