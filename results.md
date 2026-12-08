@@ -1,11 +1,11 @@
 # Pawpals Data Cleaning Results
-
+Query: select count(*) as total _rows from pawpals;
 Total Rows = 100
 
 ## 1. Duplicate Cleaning
 before cleaning : 0
 after cleaning : 0
-Query : select pet _ name, count(*) as total_rows cnt from pawpals group by pet_name having count(*)>1
+Query : select pet _ name, count(*) as  cnt from pawpals group by pet_name having count(*)>1
 
 ## 2. nulls cleaning
 before cleaning:0
